@@ -2,4 +2,19 @@
 {% block content %}
 <h1>Welcome to Flask Course</h1>
 <h2>This is contact page</h2>
+<form action="/contact" method="GET">
+    <div>
+        <label>Name: </label>
+        <input type="Text" name="username"  placeholder="Enter your name">
+    </div>
+    <div>
+        <label>Email: </label>
+        <input type="email" name="email" placeholder="Enter your email">
+    </div>
+    <div>
+        <label>Message: </label>
+        <textarea name="message" placeholder="Enter the message"></textarea>
+    </div>
+    <button type="submit">send message</button>
+</form>
 {% endblock %}

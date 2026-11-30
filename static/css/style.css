@@ -70,6 +70,32 @@ main, .container, h2, h3, p {
   margin: 0.5rem auto;
 }
 
+input {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
+    margin: 5px;
+}
+
+textarea {
+    width: 300px;
+    height: 100px;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
 /* Footer Component (components/footer.html) */
 footer {
   width: 100%;
