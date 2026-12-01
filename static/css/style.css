@@ -78,6 +78,14 @@ input {
     background-color: white;
     margin: 5px;
 }
+input::placeholder {
+    color: gray;
+    opacity: 1;
+}
+
+input:focus::placeholder {
+    color: gray;
+}
 
 textarea {
     width: 300px;
