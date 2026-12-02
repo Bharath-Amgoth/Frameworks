@@ -5,15 +5,16 @@
 <form action="/contact" method="POST">
     <div>
         <label>Name: </label>
-        <input type="text" name="name"  placeholder="Enter your name">
+        <input type="text" name="name"  placeholder="Enter your name" pattern="[A-Za-z]+" 
+        title="Only alphabets are allowed" required>
     </div>
     <div>
         <label>Email: </label>
-        <input type="email" name="email" placeholder="Enter your email">
+        <input type="email" name="email" placeholder="Enter your email" title="email is required" required >
     </div>
     <div>
         <label>Age: </label>
-        <input type="number" name="age"  placeholder="Enter your age">
+        <input type="number" name="age"  placeholder="Enter your age" required>
     </div>
     <button type="submit">Register</button>
 </form>

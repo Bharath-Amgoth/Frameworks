@@ -1,5 +1,6 @@
-from flask import Flask, render_template, request, redirect,url_for
+from flask import Flask, render_template, request, redirect,url_for, flash
 app=Flask(__name__)
+app.secret_key="change-this-in-pod"
 
 @app.route("/")
 def home():
@@ -19,15 +20,18 @@ def contact():
         email=request.form.get("email","").strip()
         age=request.form.get("age",).strip()
         if not name:
-            return("Name is Required")
+            flash("Name is Required !", "danger")
+            return redirect(url_for("contact"))
         if not email:
-            return("Email is Required")
+            flash("email is Required !", "danger")
+            return redirect(url_for("contact"))
         if not age:
-            return("age is required")
+            flash("Age is Required !", "danger")
+            return redirect(url_for("contact"))
         if not age.isdigit():
             return("Age must be a number")
         age=int(age)
-        return redirect(url_for("success"))
+        flash("Registration successful !","success")
     return render_template("contact.html")
 
 @app.route("/Registration successful")
