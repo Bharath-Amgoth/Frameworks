@@ -1,8 +1,11 @@
 from flask import Flask, render_template, request, redirect,url_for, flash,session
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app=Flask(__name__)
-app.secret_key="change-this-in-pod"
+app.config["SECRETE_KEY"]=os.getenv("SECRETE_KEY")
 
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER,exist_ok=True)
