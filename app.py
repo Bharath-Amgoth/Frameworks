@@ -1,4 +1,4 @@
-from flask import Flask,request,jsonify 
+from flask import Flask,request,jsonify, render_template
 from flask_sqlalchemy import SQLAlchemy
 
 app=Flask(__name__)
@@ -38,6 +38,35 @@ def create_user():
         "message":"User Created Successfully !",
         "user_id":user.id
     })
+
+@app.route("/get-users", methods=['GET'])
+def get_users():
+    users=User.query.all()
+    users_data=[]
+    for user in users:
+        users_data.append({
+            "id":user.id,
+            "name":user.name,
+            "email":user.email,
+            "age":user.age
+        })
+    return jsonify(users_data)
+
+@app.route("/user/<int:id>", methods=["GET"])
+def get_user(id):
+    user=db.get_or_404(User,id)
+    return jsonify({
+        "id":user.id,
+        "name":user.name,
+        "email":user.email,
+        "age":user.age
+    })
+
+@app.route("/users-list")
+def users_list():
+    users = User.query.all()
+    return render_template("user.html",users=users)
+
 
 if __name__==("__main__"):
     with app.app_context():
