@@ -1,6 +1,23 @@
-from flask import Flask, render_template, request, redirect,url_for, flash
+from flask import Flask, render_template, request, redirect,url_for, flash,session
 app=Flask(__name__)
 app.secret_key="change-this-in-pod"
+
+@app.route("/login")
+def login():
+    session["username"]= "Bharath"
+    return "Login successful !"
+
+@app.route("/dashboard")
+def dashboard():
+    username=session.get("username")
+    if not username:
+        return "Please login First !"
+    return f"Welcome, {username}"
+
+@app.route("/logout")
+def logout():
+    session.pop("username",None)
+    return "Session logged out !"
 
 @app.errorhandler(404)
 def page_not_found(error):
@@ -9,11 +26,6 @@ def page_not_found(error):
 @app.errorhandler(500)
 def internal_server(error):
     return render_template("500.html"),500
-
-@app.route("/test")
-def test():
-    result=10/0
-    return str(result)
 
 @app.route("/")
 def home():
@@ -57,4 +69,4 @@ def search():
     return f"you searched for : {query}"
 
 if __name__==("__main__"):
-    app.run(debug=False)
+    app.run(debug=True)
