@@ -67,6 +67,27 @@ def users_list():
     users = User.query.all()
     return render_template("user.html",users=users)
 
+@app.route("/users/<int:id>",  methods=["PATCH"])
+def updated_user(id):
+    data = request.get_json()
+    user = db.get_or_404(User,id)
+    if "name" in data:
+        user.name = data["name"]
+    if "email" in data:
+        user.email = data["email"]
+    if "age" in data:
+        user.age = data["age"]
+    db.session.commit()
+    return jsonify({
+        "message":"User Updated Successfully !",
+        "user":{
+            "id":user.id,
+            "name":user.name,
+            "email":user.email,
+            "age":user.age
+        }
+    })
+
 
 if __name__==("__main__"):
     with app.app_context():
